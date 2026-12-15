@@ -1,0 +1,164 @@
+% Generado automáticamente por estadistica.py -- no editar a mano
+\newcommand{\TablaDatos}{\begin{tabular}{lrrrrr}\toprule
+Estudiante & Estudio & Sueño & Redes & Asistencia & Calificación \\ \midrule
+1 & 18 & 8.5 & 2.5 & 98 & 9.3 \\
+2 & 12 & 6.5 & 3.5 & 80 & 7.6 \\
+3 & 13 & 7 & 0.5 & 100 & 9.8 \\
+4 & 16 & 7.5 & 2 & 100 & 9.2 \\
+5 & 10 & 8.5 & 4.5 & 83 & 6.9 \\
+6 & 9 & 6.5 & 2.5 & 88 & 6.9 \\
+7 & 18 & 7.5 & 2.5 & 96 & 9.3 \\
+8 & 2 & 6.5 & 6.5 & 77 & 3.8 \\
+$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ & $\vdots$ \\
+\bottomrule\end{tabular}}
+\newcommand{\TablaResumen}{\begin{tabular}{lrrrrr}\toprule
+Medida & Estudio & Sueño & Redes & Asistencia & Calificación \\ \midrule
+Media & 8.76 & 6.59 & 3.77 & 83.07 & 6.73 \\
+Mediana & 8.00 & 6.50 & 3.50 & 86.00 & 7.05 \\
+Moda (frec.) & 10 (11) & 7 (26) & 2.5 (18) & 90, 100 (7) & 7.1, 9.3 (6) \\
+Varianza & 24.55 & 1.43 & 4.10 & 144.10 & 5.60 \\
+Desv. estándar & 4.96 & 1.20 & 2.02 & 12.00 & 2.37 \\
+Mínimo & 0 & 4 & 0.5 & 54 & 0.9 \\
+Máximo & 19 & 9.5 & 10 & 100 & 10 \\
+Coef. variación (\%) & 56.6 & 18.1 & 53.7 & 14.5 & 35.2 \\
+\bottomrule\end{tabular}}
+\newcommand{\TablaPercentiles}{\begin{tabular}{lrrrrr}\toprule
+Percentil & Estudio & Sueño & Redes & Asistencia & Calificación \\ \midrule
+$D_{1}$ & 2.00 & 5.00 & 1.50 & 65.00 & 3.58 \\
+$D_{2}$ & 4.00 & 5.50 & 2.00 & 72.00 & 4.40 \\
+$Q_{1}$ & 5.00 & 6.00 & 2.50 & 76.75 & 4.97 \\
+$D_{3}$ & 5.00 & 6.00 & 2.50 & 78.00 & 5.60 \\
+$D_{4}$ & 7.00 & 6.50 & 3.00 & 81.60 & 6.36 \\
+$D_{5}$ $=Q_2$ & 8.00 & 6.50 & 3.50 & 86.00 & 7.05 \\
+$D_{6}$ & 10.00 & 7.00 & 4.00 & 89.00 & 7.70 \\
+$D_{7}$ & 12.00 & 7.00 & 4.50 & 90.30 & 8.23 \\
+$Q_{3}$ & 13.00 & 7.12 & 5.00 & 92.00 & 9.00 \\
+$D_{8}$ & 13.20 & 7.50 & 5.60 & 94.00 & 9.12 \\
+$D_{9}$ & 16.00 & 8.05 & 6.55 & 97.00 & 9.50 \\
+\midrule
+RIC & 8.00 & 1.12 & 2.50 & 15.25 & 4.03 \\
+\bottomrule\end{tabular}}
+\newcommand{\TablaCovarianza}{\begin{tabular}{lrrrrr}\toprule
+ & Estudio & Sueño & Redes & Asistencia & Calificación \\ \midrule
+Estudio & 24.55 & 4.00 & -6.64 & 40.55 & 10.77 \\
+Sueño & 4.00 & 1.43 & -1.21 & 8.57 & 2.02 \\
+Redes & -6.64 & -1.21 & 4.10 & -17.09 & -3.53 \\
+Asistencia & 40.55 & 8.57 & -17.09 & 144.10 & 21.11 \\
+Calificación & 10.77 & 2.02 & -3.53 & 21.11 & 5.60 \\
+\bottomrule\end{tabular}}
+\newcommand{\TablaCorrelacion}{\begin{tabular}{lrrrrr}\toprule
+ & Estudio & Sueño & Redes & Asistencia & Calificación \\ \midrule
+Estudio & 1.000 & 0.676 & -0.662 & 0.682 & 0.918 \\
+Sueño & 0.676 & 1.000 & -0.500 & 0.597 & 0.713 \\
+Redes & -0.662 & -0.500 & 1.000 & -0.703 & -0.737 \\
+Asistencia & 0.682 & 0.597 & -0.703 & 1.000 & 0.743 \\
+Calificación & 0.918 & 0.713 & -0.737 & 0.743 & 1.000 \\
+\bottomrule\end{tabular}}
+\newcommand{\TablaFrecuencias}{\begin{tabular}{crrrr}\toprule
+Clase & Marca & $f_i$ & \% & $F_i$ \\ \midrule
+{}[0.90, 2.04) & 1.47 & 4 & 3.3 & 4 \\
+{}[2.04, 3.17) & 2.61 & 4 & 3.3 & 8 \\
+{}[3.17, 4.31) & 3.74 & 15 & 12.5 & 23 \\
+{}[4.31, 5.45) & 4.88 & 10 & 8.3 & 33 \\
+{}[5.45, 6.59) & 6.02 & 18 & 15.0 & 51 \\
+{}[6.59, 7.72) & 7.16 & 22 & 18.3 & 73 \\
+{}[7.72, 8.86) & 8.29 & 15 & 12.5 & 88 \\
+{}[8.86, 10.00] & 9.43 & 32 & 26.7 & 120 \\
+\bottomrule\end{tabular}}
+\newcommand{\TablaAjuste}{\begin{tabular}{llr}\toprule
+Modelo & Ecuación & $R^2$ \\ \midrule
+Lineal & $\hat y = 2.8865 + 0.4386\,x$ & 0.8431 \\
+Cuadrático & $\hat y = 1.6147 + 0.8330\,x - 0.0216\,x^2$ & 0.8901 \\
+Logarítmico & $\hat y = -0.3019 + 3.3398\,\ln(x+1)$ & 0.8657 \\
+\bottomrule\end{tabular}}
+\newcommand{\LinA}{2.887}
+\newcommand{\LinB}{0.439}
+\newcommand{\LogA}{-0.302}
+\newcommand{\LogB}{3.340}
+\newcommand{\RdosLin}{0.843}
+\newcommand{\RdosCuad}{0.890}
+\newcommand{\Vertice}{19.3}
+\newcommand{\NArribaVertice}{0}
+\newcommand{\RdosLog}{0.866}
+\newcommand{\RdosLogPct}{86.6}
+\newcommand{\PredDos}{3.4}
+\newcommand{\PredCinco}{5.7}
+\newcommand{\PredDiez}{7.7}
+\newcommand{\PredQuince}{9.0}
+\newcommand{\PredVeinte}{9.9}
+\newcommand{\GananciaCincoDiez}{2.0}
+\newcommand{\MaxEstudio}{19}
+\newcommand{\GananciaQuinceVeinte}{0.9}
+\newcommand{\HorasAprobar}{5.6}
+\newcommand{\REstudio}{0.918}
+\newcommand{\RREstudio}{84.3}
+\newcommand{\RSueno}{0.713}
+\newcommand{\RRSueno}{50.8}
+\newcommand{\RRedes}{-0.737}
+\newcommand{\RRRedes}{54.3}
+\newcommand{\RAsistencia}{0.743}
+\newcommand{\RRAsistencia}{55.2}
+\newcommand{\REstudioRedes}{-0.662}
+\newcommand{\N}{120}
+\newcommand{\Reprobados}{43}
+\newcommand{\PctReprobados}{35.8}
+\newcommand{\MediaCal}{6.73}
+\newcommand{\MedianaCal}{7.05}
+\newcommand{\DesvCal}{2.37}
+\newcommand{\QunoCal}{4.97}
+\newcommand{\QtresCal}{9.00}
+\newcommand{\DnueveCal}{9.50}
+\newcommand{\DunoCal}{3.58}
+\newcommand{\MediaEstudio}{8.8}
+\newcommand{\MedianaEstudio}{8.0}
+\newcommand{\MediaRedes}{3.8}
+\newcommand{\MediaSueno}{6.6}
+\newcommand{\DnueveEstudio}{16}
+\newcommand{\Inercia}{170.24}
+\newcommand{\TablaCodo}{\begin{tabular}{lcccccccc}\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \midrule
+Inercia & 595.0 & 267.3 & 170.2 & 148.7 & 136.2 & 125.5 & 114.1 & 104.4 \\
+\bottomrule\end{tabular}}
+\newcommand{\TablaClusters}{\begin{tabular}{lrrrrrrr}\toprule
+Grupo & $n$ & Estudio & Sueño & Redes & Asistencia & Calificación & Reprob. \\ \midrule
+Dedicados & 41 & 14.4 & 7.7 & 2.1 & 93.1 & 9.2 & 0\% \\
+Regulares & 44 & 7.7 & 6.5 & 3.3 & 84.8 & 6.8 & 18\% \\
+Distraídos & 35 & 3.4 & 5.4 & 6.3 & 69.1 & 3.8 & 100\% \\
+\bottomrule\end{tabular}}
+\newcommand{\CalDed}{9.2}
+\newcommand{\NDed}{41}
+\newcommand{\EstDed}{14.4}
+\newcommand{\RedDed}{2.1}
+\newcommand{\SueDed}{7.7}
+\newcommand{\RepDed}{0}
+\newcommand{\CalReg}{6.8}
+\newcommand{\NReg}{44}
+\newcommand{\EstReg}{7.7}
+\newcommand{\RedReg}{3.3}
+\newcommand{\SueReg}{6.5}
+\newcommand{\RepReg}{18}
+\newcommand{\CalDis}{3.8}
+\newcommand{\NDis}{35}
+\newcommand{\EstDis}{3.4}
+\newcommand{\RedDis}{6.3}
+\newcommand{\SueDis}{5.4}
+\newcommand{\RepDis}{100}
+\newcommand{\TablaPruebas}{\begin{tabular}{lcc}\toprule
+Función propia & Casos & Resultado \\ \midrule
+Media & 5/5 & Aprobada \\
+Mediana & 5/5 & Aprobada \\
+Moda & 5/5 & Aprobada \\
+Varianza & 5/5 & Aprobada \\
+Desviación estándar & 5/5 & Aprobada \\
+Cuartiles & 5/5 & Aprobada \\
+Deciles & 5/5 & Aprobada \\
+Histograma & 5/5 & Aprobada \\
+Correlación con calificación & 5/5 & Aprobada \\
+Matriz de covarianza & 1/1 & Aprobada \\
+Matriz de correlación & 1/1 & Aprobada \\
+Ajuste polinomial & 2/2 & Aprobada \\
+Ajuste logarítmico & 1/1 & Aprobada \\
+Estandarización & 1/1 & Aprobada \\
+k-medias (inercia) & 1/1 & Aprobada \\
+\bottomrule\end{tabular}}
+\newcommand{\TotalPruebas}{52}

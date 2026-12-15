@@ -1,0 +1,409 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+
+% Nombres en español
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\abstractname}{Resumen}
+
+% Caja para las interpretaciones
+\newcommand{\queSignifica}[1]{\par\smallskip\noindent\colorbox{blue!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{¿Qué significa?}\ #1}}\par\smallskip}
+
+\lstset{
+  language=Python, basicstyle=\ttfamily\scriptsize, breaklines=true,
+  keywordstyle=\color{blue!60!black}\bfseries, commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!60!black}, numbers=left, numberstyle=\tiny\color{gray},
+  frame=single, rulecolor=\color{gray!50}, showstringspaces=false, columns=fullflexible,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {−}{{-}}1 {¿}{{?`}}1
+}
+
+\input{resultados.tex}
+
+% Link al código: nombre en azul + [código, p. N]
+\newcommand{\codigo}[2]{\textbf{#2}}
+
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\Large\bfseries UNIVERSIDAD MICHOACANA DE\\[2pt] SAN NICOLÁS DE HIDALGO\par}
+\vspace{0.8cm}
+{\large Facultad de Ingeniería Eléctrica\par}
+\vspace{0.2cm}
+{\large Ingeniería en Computación\par}
+\vspace{0.6cm}
+\rule{\linewidth}{0.6pt}\par
+\vspace{2.2cm}
+{\large Probabilidad y Estadística\par}
+\vspace{0.6cm}
+{\huge\bfseries Proyecto Final\par}
+\vspace{0.5cm}
+{\Large Estadística Descriptiva\par}
+\vspace{0.4cm}
+{\large\itshape ¿Qué factores se relacionan con la\\ calificación de un estudiante?\par}
+\vfill
+\begin{tabular}{rl}
+\textbf{Alumno:} & Carlos Sánchez Solórzano \\[4pt]
+\textbf{Matrícula:} & 2150758F \\[4pt]
+\textbf{Profesor:} & J. Jesús Rico Melgoza \\[4pt]
+\textbf{Fecha de entrega:} & 15 de diciembre de 2026 \\
+\end{tabular}
+\vspace{2cm}
+\end{titlepage}
+
+\begin{abstract}
+Se analizaron \N{} estudiantes con cinco variables: horas de estudio a la semana, horas de
+sueño, horas en redes sociales, porcentaje de asistencia y calificación final. Todas las
+herramientas de estadística descriptiva (media, mediana, moda, varianza, desviación estándar,
+covarianza, correlación, percentiles, histograma, diagrama de caja, gráficos XY, ajuste de curvas
+y análisis de clusters) se programaron desde cero en Python y se verificaron con \TotalPruebas{}
+pruebas automáticas contra las librerías NumPy, SciPy y scikit-learn. Las horas de estudio fueron
+el factor más relacionado con la calificación ($r=\REstudio$), con rendimientos decrecientes:
+las primeras horas de estudio son las que más suben la calificación. Además, el análisis de
+clusters encontró tres tipos de estudiante con resultados muy distintos.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Planteamiento del problema}
+Muchos estudiantes se preguntan qué tanto influye estudiar, dormir bien, asistir a clase o pasar
+tiempo en redes sociales en su calificación final. En este proyecto se usa la estadística
+descriptiva para responder, con datos, las siguientes preguntas:
+
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+  \item ¿Cómo es la calificación típica del grupo y qué tan diferentes son las calificaciones entre sí?
+  \item ¿Qué factor se relaciona más con la calificación?
+  \item ¿Cuántas horas de estudio se relacionan con aprobar, y conviene estudiar cada vez más horas?
+  \item ¿Existen ``tipos'' de estudiantes con hábitos parecidos?
+\end{enumerate}
+
+\section{Datos}
+Se trabajó con una muestra de $n=\N$ estudiantes y cinco variables cuantitativas:
+
+\begin{table}[H]\centering
+\caption{Variables del estudio.}
+\begin{tabular}{lll}\toprule
+Variable & Descripción & Unidad \\ \midrule
+Estudio & Horas de estudio fuera de clase & horas por semana \\
+Sueño & Horas que duerme en promedio & horas por noche \\
+Redes & Tiempo en redes sociales & horas por día \\
+Asistencia & Clases a las que asistió & porcentaje \\
+Calificación & Calificación final & escala de 0 a 10 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph{Origen de los datos.} Los datos son \textbf{simulados}: se generaron con el programa
+\texttt{generar\_datos.py} para que tuvieran un comportamiento realista.
+El programa de análisis lee el archivo \texttt{datos\_estudiantes.csv}, así que se puede repetir
+todo el estudio con datos reales de una encuesta con solo reemplazar ese archivo.
+
+\begin{table}[H]\centering
+\caption{Primeros 8 registros de la base de datos.}
+\TablaDatos
+\end{table}
+
+\section{Metodología}
+Cada concepto se programó como una función propia en Python, usando solo sumas, potencias y
+ordenamientos, para entender cómo funciona cada fórmula. Después, cada función se comparó con la
+función equivalente de una librería profesional. Si alguna no coincide (con tolerancia $10^{-9}$),
+el programa se detiene y marca el error. El código completo está en los archivos \texttt{estadistica.py} y \texttt{generar\_datos.py} que se entregan junto con este reporte.
+
+\begin{table}[H]\centering
+\caption{Resultado de las pruebas. Las medidas se probaron en cada una de las 5 variables.}
+\TablaPruebas
+\end{table}
+
+%======================================================================
+\section{Medidas de tendencia central}
+Para una muestra $x_1,\dots,x_n$:
+\begin{itemize}
+  \item \codigo{media}{Media:} $\bar x=\dfrac{1}{n}\displaystyle\sum_{i=1}^{n}x_i$, el ``promedio''.
+  \item \codigo{mediana}{Mediana:} el valor que queda justo a la mitad cuando los datos se ordenan. Si $n$ es
+        par, es el promedio de los dos valores centrales.
+  \item \codigo{moda}{Moda:} el valor que más se repite.
+\end{itemize}
+
+\section{Medidas de dispersión}
+\begin{itemize}
+  \item \codigo{varianza}{Varianza:} $s^2=\dfrac{1}{n-1}\displaystyle\sum_{i=1}^{n}(x_i-\bar x)^2$, el promedio
+        de las distancias al cuadrado respecto a la media. Se divide entre $n-1$ porque se trabaja con
+        una muestra.
+  \item \codigo{desviacion_estandar}{Desviación estándar:} $s=\sqrt{s^2}$. Indica qué tanto se alejan los datos de la media,
+        en las mismas unidades que los datos.
+  \item \codigo{tablas_latex}{Coeficiente de variación:} $CV=100\,s/\bar x$. Sirve para comparar la dispersión de
+        variables con unidades diferentes.
+\end{itemize}
+
+\begin{table}[H]\centering
+\caption{Medidas descriptivas. En la moda se indica entre paréntesis cuántas veces aparece.}
+\resizebox{\textwidth}{!}{\TablaResumen}
+\end{table}
+
+\queSignifica{La calificación promedio fue de \MediaCal, pero la mediana fue de \MedianaCal: la mitad
+del grupo sacó \MedianaCal{} o más. La media es menor que la mediana porque un grupo de calificaciones
+muy bajas ``jala'' el promedio hacia abajo. La desviación estándar de \DesvCal{} puntos indica que las
+calificaciones son muy diferentes entre estudiantes. En promedio, los estudiantes estudian
+\MediaEstudio{} horas a la semana, duermen \MediaSueno{} horas y pasan \MediaRedes{} horas al día en redes.
+Por su coeficiente de variación, las horas de estudio y de redes son las variables que más cambian de
+un estudiante a otro.}
+
+%======================================================================
+\section{Percentiles: cuartiles y deciles}
+El \codigo{percentil}{percentil} $P_q$ es el valor que deja por debajo al $q\,\%$ de los datos. Con los datos ordenados
+se calcula la posición $h=(n-1)\,q/100$ y se interpola entre los dos datos más cercanos:
+\[
+P_q = x_{(\lfloor h\rfloor+1)} + \big(h-\lfloor h\rfloor\big)\big(x_{(\lfloor h\rfloor+2)}-x_{(\lfloor h\rfloor+1)}\big).
+\]
+Los \codigo{cuartiles}{cuartiles} dividen los datos en 4 partes: $Q_1=P_{25}$, $Q_2=P_{50}$ (la mediana) y
+$Q_3=P_{75}$. Los \codigo{deciles}{deciles} los dividen en 10 partes: $D_k=P_{10k}$. El rango intercuartílico
+$RIC=Q_3-Q_1$ mide qué tan dispersa está la mitad central de los datos.
+
+\begin{table}[H]\centering
+\caption{Deciles, cuartiles y rango intercuartílico.}
+\resizebox{0.9\textwidth}{!}{\TablaPercentiles}
+\end{table}
+
+\queSignifica{El 25\,\% de los estudiantes sacó \QunoCal{} o menos ($Q_1$), y el 25\,\% con mejores
+resultados sacó \QtresCal{} o más ($Q_3$). Para estar en el 10\,\% más alto del grupo se necesita al menos
+\DnueveCal{} ($D_9$), mientras que el 10\,\% más bajo sacó \DunoCal{} o menos ($D_1$). El 10\,\% que más
+estudia dedica \DnueveEstudio{} horas o más a la semana.}
+
+%======================================================================
+\section{Tabla de frecuencias e histograma}
+La \codigo{tabla_frecuencias}{tabla de frecuencias} usa la regla de Sturges para el número de clases, $k=\lceil 1+\log_2 n\rceil=8$, usando clases
+del mismo ancho entre el valor mínimo y el máximo. Los \codigo{graficas}{histogramas} se dibujan con esas mismas clases.
+
+\begin{table}[H]\centering
+\caption{Tabla de frecuencias de la calificación: frecuencia absoluta $f_i$, porcentaje y frecuencia acumulada $F_i$.}
+\TablaFrecuencias
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{figuras/hist_calificacion.png}
+\caption{Histograma de calificaciones. La línea roja marca el mínimo aprobatorio.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figuras/histogramas.png}
+\caption{Histogramas de las cinco variables, con su media (roja) y su mediana (punteada).}
+\end{figure}
+
+\queSignifica{\Reprobados{} de \N{} estudiantes (\PctReprobados\,\%) reprobaron (calificación menor a 6).
+El histograma de calificaciones no tiene forma de campana: tiene muchos estudiantes con
+calificaciones altas y una ``cola'' hacia la izquierda con calificaciones bajas (sesgo negativo). Por eso
+la media queda a la izquierda de la mediana. Lo mismo pasa con la asistencia. En cambio, las horas en redes
+tienen la cola hacia la derecha: la mayoría usa pocas horas, pero algunos usan muchas.}
+
+%======================================================================
+\section{Diagrama de caja y bigote}
+En el \codigo{graficas}{diagrama de caja}, la caja va de $Q_1$ a $Q_3$ y la línea interior es la mediana. Los bigotes llegan hasta el último dato
+dentro del intervalo $[\,Q_1-1.5\,RIC,\ Q_3+1.5\,RIC\,]$. Los puntos fuera de ese intervalo son
+\textbf{valores atípicos}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figuras/caja_variables.png}
+\caption{Diagrama de caja y bigote de cada variable.}
+\end{figure}
+
+\queSignifica{Las horas de sueño tienen valores atípicos en ambos extremos (estudiantes que duermen 4
+horas o más de 9), y en las horas de redes hay un estudiante con 10 horas diarias. La caja de la
+calificación es muy ancha (su $RIC$ es de unos 4 puntos), lo que confirma que el grupo es muy desigual.}
+
+%======================================================================
+\section{Covarianza y correlación}
+La \codigo{covarianza}{covarianza} mide si dos variables cambian juntas:
+\[
+s_{xy}=\frac{1}{n-1}\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y).
+\]
+Si es positiva, cuando una sube la otra también tiende a subir; si es negativa, cuando una sube la otra
+tiende a bajar. El problema es que su tamaño depende de las unidades. Por eso se usa la
+\codigo{correlacion}{correlación de Pearson}, que siempre queda entre $-1$ y $1$:
+\[
+r_{xy}=\frac{s_{xy}}{s_x\,s_y}.
+\]
+Un valor cercano a $1$ o a $-1$ indica una relación lineal fuerte, y uno cercano a $0$, una relación débil. La \codigo{matriz_covarianza}{matriz de covarianza} y la \codigo{matriz_correlacion}{matriz de correlación} calculan estos valores para cada par de variables.
+
+\begin{table}[H]\centering
+\caption{Matriz de covarianza. La diagonal contiene las varianzas.}
+\resizebox{0.8\textwidth}{!}{\TablaCovarianza}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Matriz de correlación de Pearson.}
+\resizebox{0.8\textwidth}{!}{\TablaCorrelacion}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.62\textwidth]{figuras/correlacion.png}
+\caption{Mapa de calor de la matriz de correlación: rojo es correlación positiva y azul, negativa.}
+\end{figure}
+
+\queSignifica{El factor más relacionado con la calificación son las \textbf{horas de estudio}
+($r=\REstudio$). Le siguen la asistencia ($r=\RAsistencia$) y el sueño ($r=\RSueno$), ambos con relación
+positiva. Las horas en redes tienen una relación \textbf{negativa} ($r=\RRedes$): quienes pasan más tiempo
+en redes tienden a sacar menos calificación. También se nota que quienes pasan más tiempo en redes estudian
+menos ($r=\REstudioRedes$).\\[3pt]
+\textbf{Importante:} correlación no significa causalidad. Que dos variables estén relacionadas no
+demuestra que una cause la otra, porque puede haber otros factores involucrados.}
+
+%======================================================================
+\section{Gráficos XY}
+Los \codigo{graficas}{gráficos XY} muestran cada factor contra la calificación.
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{figuras/xy.png}
+\caption{Cada factor contra la calificación, con su recta de tendencia y su coeficiente de correlación.}
+\end{figure}
+
+\queSignifica{En el gráfico de estudio los puntos casi forman una línea, por eso su correlación es la más
+alta. En el de sueño los puntos están más dispersos, así que la relación es más débil. En el de redes, la
+línea baja: es la relación negativa.}
+
+%======================================================================
+\section{Ajuste de curvas}
+Se buscó una fórmula que prediga la calificación ($y$) a partir de las horas de estudio ($x$). Se
+probaron tres modelos, \codigo{ajuste_polinomial}{polinomial} (grados 1 y 2) y \codigo{ajuste_logaritmico}{logarítmico}, y los coeficientes se calcularon por \codigo{minimos_cuadrados}{mínimos cuadrados}, es decir, buscando la
+curva que hace más pequeña la suma de los errores al cuadrado, $\sum (y_i-\hat y_i)^2$. Con una matriz $A$
+cuyas columnas son las funciones del modelo ($1,\ x,\ x^2$ o $1,\ \ln(x+1)$), los coeficientes se obtienen
+resolviendo las ecuaciones normales:
+\[
+(A^{\mathsf T}A)\,\mathbf b = A^{\mathsf T}\mathbf y.
+\]
+Para medir qué tan bueno es cada modelo se usa el \codigo{r_cuadrada}{coeficiente de determinación}
+$R^2 = 1-\dfrac{\sum (y_i-\hat y_i)^2}{\sum (y_i-\bar y)^2}$, que indica qué porcentaje de las diferencias
+en calificación explica el modelo.
+
+\begin{table}[H]\centering
+\caption{Modelos para predecir la calificación ($y$) con las horas de estudio a la semana ($x$).}
+\TablaAjuste
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.82\textwidth]{figuras/ajuste.png}
+\caption{Los tres modelos ajustados.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figuras/residuos.png}
+\caption{Residuos (calificación real menos la predicha) del modelo lineal y del logarítmico.}
+\end{figure}
+
+\queSignifica{La recta ($R^2=\RdosLin$) tiene un problema: predice que estudiar siempre sube la
+calificación al mismo ritmo, y por eso a partir de unas 16 horas predice calificaciones mayores a 10, lo
+cual es imposible. Sus residuos forman una ``panza'': la recta se queda corta en las horas intermedias y se
+pasa en los extremos. Los modelos \textbf{cuadrático} ($R^2=\RdosCuad$) y \textbf{logarítmico}
+($R^2=\RdosLog$) son mejores porque muestran \textbf{rendimientos decrecientes}: las primeras horas de
+estudio suben mucho la calificación, y las últimas, poco.\\[3pt]
+El cuadrático tiene el mayor $R^2$, pero su parábola llega a un máximo en \Vertice{} horas y después baja.
+Eso es una \emph{extrapolación}: ningún estudiante estudió más de \MaxEstudio{} horas, así que no hay datos
+que lo respalden. Por eso, para hacer predicciones se usa el modelo logarítmico, que nunca baja y usa solo
+dos coeficientes. Según ese modelo:
+\begin{itemize}[nosep]
+  \item con 2, 5, 10, 15 y 20 horas a la semana se esperan calificaciones de \PredDos, \PredCinco, \PredDiez,
+        \PredQuince{} y \PredVeinte, respectivamente;
+  \item pasar de 5 a 10 horas sube la calificación \GananciaCincoDiez{} puntos, pero pasar de 15 a 20 horas
+        solo la sube \GananciaQuinceVeinte;
+  \item se necesitan unas \HorasAprobar{} horas de estudio a la semana para que la calificación esperada
+        sea de 6.
+\end{itemize}}
+
+%======================================================================
+\section{Análisis de clusters}
+El análisis de clusters busca grupos de estudiantes con hábitos parecidos \emph{sin decirle al programa
+cuáles son}. Se usó el algoritmo de \codigo{k_medias}{k-medias}:
+\begin{enumerate}[nosep]
+  \item Se eligen $k$ estudiantes al azar como centros iniciales.
+  \item Cada estudiante se asigna al centro más cercano (distancia euclidiana).
+  \item Cada centro se mueve al promedio de los estudiantes de su grupo.
+  \item Se repiten los pasos 2 y 3 hasta que los centros ya no cambian.
+\end{enumerate}
+Antes de agrupar, cada variable se \codigo{estandarizar}{estandarizó} con $z=(x-\bar x)/s$. Sin este paso, la
+asistencia (valores entre 54 y 100) pesaría mucho más que el sueño (valores entre 4 y 9.5), solo por
+estar medida en números más grandes. El algoritmo se repitió con 10 inicios diferentes y se conservó el
+mejor resultado.
+
+\paragraph{¿Cuántos grupos?} Se usó el \textbf{método del codo}: se calcula la inercia (suma de
+distancias al cuadrado de cada estudiante a su centro) para distintos valores de $k$ y se elige el
+punto donde la gráfica deja de bajar rápido.
+
+\begin{table}[H]\centering
+\caption{Inercia según el número de grupos.}
+\TablaCodo
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.6\textwidth]{figuras/codo.png}
+\caption{Método del codo. A partir de $k=3$ la inercia casi deja de bajar.}
+\end{figure}
+
+\begin{table}[H]\centering
+\caption{Promedio de cada variable en los tres grupos encontrados y porcentaje de reprobados.}
+\resizebox{\textwidth}{!}{\TablaClusters}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figuras/clusters.png}
+\caption{Grupos encontrados por k-medias.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\textwidth]{figuras/caja_grupos.png}
+\caption{Calificación de cada grupo. La línea punteada marca el 6.}
+\end{figure}
+
+\queSignifica{El algoritmo encontró tres tipos de estudiante, y los nombres se pusieron según sus hábitos:
+\begin{itemize}[nosep]
+  \item \textbf{Dedicados} (\NDed{} estudiantes): estudian \EstDed{} h a la semana, duermen \SueDed{} h y
+        usan redes \RedDed{} h al día. Su calificación promedio es \CalDed, con \RepDed\,\% de reprobados.
+  \item \textbf{Regulares} (\NReg): estudian \EstReg{} h, duermen \SueReg{} h y usan redes \RedReg{} h. Su
+        promedio es \CalReg{} y el \RepReg\,\% reprobó.
+  \item \textbf{Distraídos} (\NDis): estudian \EstDis{} h, duermen \SueDis{} h y usan redes \RedDis{} h al
+        día. Su promedio es \CalDis{} y el \RepDis\,\% reprobó.
+\end{itemize}}
+
+%======================================================================
+\section{Conclusiones}
+Las respuestas a las preguntas del planteamiento son:
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+  \item La calificación típica (mediana) fue \MedianaCal{} y el promedio \MediaCal. El grupo es muy desigual
+        ($s=\DesvCal$) y el \PctReprobados\,\% reprobó.
+  \item El factor más relacionado con la calificación son las horas de estudio ($r=\REstudio$), seguidas de
+        la asistencia y el sueño. Las horas en redes sociales tienen una relación negativa ($r=\RRedes$).
+  \item Según el modelo logarítmico ($R^2=\RdosLog$), se necesitan alrededor de \HorasAprobar{} horas a la
+        semana para esperar un 6. Estudiar más siempre ayuda, pero cada hora extra aporta menos que la anterior.
+  \item Sí: hay tres tipos de estudiante con hábitos diferentes, y sus calificaciones también son muy
+        diferentes. Los hábitos aparecen juntos: quien estudia más, también suele dormir más, asistir más y usar
+        menos las redes.
+\end{enumerate}
+
+\paragraph{Limitaciones.} Los datos son simulados, así que las conclusiones ilustran el método y no
+describen a una escuela real. Además, la estadística descriptiva muestra \emph{relaciones}, no
+\emph{causas}. Como siguiente paso, se puede aplicar el mismo programa a una encuesta real.
+
+\begin{thebibliography}{9}
+\bibitem{walpole} Walpole, R.\,E., Myers, R.\,H., Myers, S.\,L. y Ye, K. (2012).
+  \emph{Probabilidad y estadística para ingeniería y ciencias} (9.ª ed.). Pearson.
+\bibitem{triola} Triola, M.\,F. (2018). \emph{Estadística} (12.ª ed.). Pearson.
+\bibitem{numpy} Harris, C.\,R. et al. (2020). Array programming with NumPy. \emph{Nature}, 585, 357--362.
+\bibitem{sklearn} Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python.
+  \emph{Journal of Machine Learning Research}, 12, 2825--2830.
+\end{thebibliography}
+
+\end{document}
